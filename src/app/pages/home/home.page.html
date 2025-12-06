@@ -1,0 +1,51 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title class="ion-text-center"> Mi lista </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-item>
+    <ion-input
+      type="text"
+      placeholder="Ingresa un tarea...."
+      name="task"
+      [(ngModel)]="task"
+    />
+    <ion-button (click)="addTask()" [disabled]="!task">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-button>
+  </ion-item>
+
+  @if (tasks.length > 0) {
+  <ion-list>
+    <ion-reorder-group
+      [disabled]="false"
+      (ionReorderEnd)="actualizarPosiciones($event)"
+    >
+      @for ( task of tasks; track task){
+      <ion-item-sliding>
+        <ion-item>
+          <ion-label>{{ task }}</ion-label>
+          <ion-reorder />
+        </ion-item>
+
+        <ion-item-options side="end">
+          <ion-item-option color="danger">
+            <ion-icon
+              name="trash-outline"
+              slot="icon-only"
+              (click)="confirmDelete(task)"
+            />
+          </ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+      }
+    </ion-reorder-group>
+  </ion-list>
+  } @else {
+  <ion-item lines="none" class="ion-text-center">
+    No hay tareas agregadas
+  </ion-item>
+  }
+</ion-content>
